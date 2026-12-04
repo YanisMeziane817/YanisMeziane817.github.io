@@ -902,7 +902,7 @@ const LAND = {"LON0":-100,"LON1":30,"LAT0":22,"LAT1":66,"STEP":1.25,"cols":105,"
 const DATA = {
   /* Nom du fichier PDF du CV, déposé à côté de index.html (ex. "CV_Yanis_Meziane.pdf").
      Laisser vide : le bouton reste désactivé. */
-  cv: "",
+  cv: "CV_Yanis_Meziane.pdf",
 
   sheets: [
     { id: "top", name: "Accueil" },
@@ -2435,8 +2435,8 @@ $("#copyMail").addEventListener("click", async e => {
   setTimeout(() => b.textContent = "Copier", 2200);
 });
 if (DATA.cv) {
-  const a = document.createElement("a"); a.className = "btn pri"; a.href = DATA.cv; a.setAttribute("download", ""); a.textContent = "Télécharger le CV (PDF)";
-  $("#cvBtn").replaceWith(a); $("#cvNote").textContent = "CV à jour, format PDF.";
+  const a = document.createElement("a"); a.className = "btn pri"; a.href = DATA.cv; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Voir le CV (PDF)";
+  $("#cvBtn").replaceWith(a); $("#cvNote").textContent = "S'ouvre dans un nouvel onglet, prêt à être téléchargé ou imprimé.";
 }
 
 /* horloges */
